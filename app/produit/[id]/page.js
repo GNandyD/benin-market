@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useCart } from '../../../context/CartContext';
 import { supabase } from '../../../lib/supabase';
@@ -20,18 +20,19 @@ const reviews = [
   { name: 'Aminata D.', rating: 4, date: 'Il y a 2 semaines', comment: 'Bon rapport qualité/prix. La livraison a pris 2 jours mais le résultat est là. Je suis satisfaite.', avatar: '👩🏿' },
 ];
 
-export default function ProductPage({ params }) {
+export default function ProductPage({ params: paramsPromise }) {
+  const params = React.use(paramsPromise);
   const { addItem, setIsOpen, totalItems } = useCart();
-  const [product, setProduct]       = useState(null);
-  const [related, setRelated]       = useState([]);
-  const [loading, setLoading]       = useState(true);
-  const [activeImg,    setActiveImg]    = useState(0);
-  const [activeColor,  setActiveColor]  = useState(0);
-  const [activeSize,   setActiveSize]   = useState(1);
-  const [qty,          setQty]          = useState(1);
-  const [added,        setAdded]        = useState(false);
-  const [liked,        setLiked]        = useState(false);
-  const [activeTab,    setActiveTab]    = useState('description');
+  const [product, setProduct]     = useState(null);
+  const [related, setRelated]     = useState([]);
+  const [loading, setLoading]     = useState(true);
+  const [activeImg,   setActiveImg]   = useState(0);
+  const [activeColor, setActiveColor] = useState(0);
+  const [activeSize,  setActiveSize]  = useState(1);
+  const [qty,         setQty]         = useState(1);
+  const [added,       setAdded]       = useState(false);
+  const [liked,       setLiked]       = useState(false);
+  const [activeTab,   setActiveTab]   = useState('description');
 
   useEffect(() => {
     async function load() {
@@ -144,7 +145,7 @@ export default function ProductPage({ params }) {
           </div>
 
           {/* Infos produit */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
               <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#1B5E20', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '1rem' }}>🏪</div>
               <div>
@@ -172,7 +173,7 @@ export default function ProductPage({ params }) {
                 <span style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: '2.2rem', color: '#1B5E20' }}>{fmt(product.price)}</span>
                 {product.old_price && <span style={{ fontSize: '1.1rem', color: '#BBB', textDecoration: 'line-through' }}>{fmt(product.old_price)}</span>}
               </div>
-              <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+              <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
                 {product.old_price && (
                   <span style={{ background: '#FFF3E0', color: '#E65100', padding: '4px 12px', borderRadius: 8, fontSize: '0.78rem', fontWeight: 800 }}>
                     Vous économisez {fmt(product.old_price - product.price)}
@@ -225,7 +226,7 @@ export default function ProductPage({ params }) {
               <button onClick={handleAddCart} style={{ flex: 1, background: added ? '#1B5E20' : '#C62828', color: '#fff', border: 'none', padding: '16px', borderRadius: 16, fontWeight: 900, fontSize: '1rem', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", transition: 'all 0.3s', boxShadow: '0 6px 20px rgba(198,40,40,0.35)' }}>
                 {added ? '✓ Ajouté au panier !' : '🛒 Ajouter au panier'}
               </button>
-              <Link href="/paiement" style={{ flex: 1, background: '#F9A825', color: '#1B1B1B', border: 'none', padding: '16px', borderRadius: 16, fontWeight: 900, fontSize: '1rem', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", boxShadow: '0 6px 20px rgba(249,168,37,0.4)', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Link href="/paiement" style={{ flex: 1, background: '#F9A825', color: '#1B1B1B', padding: '16px', borderRadius: 16, fontWeight: 900, fontSize: '1rem', fontFamily: "'DM Sans', sans-serif", boxShadow: '0 6px 20px rgba(249,168,37,0.4)', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 ⚡ Acheter maintenant
               </Link>
             </div>
@@ -234,7 +235,7 @@ export default function ProductPage({ params }) {
             <div style={{ background: '#F0F7F0', borderRadius: 16, padding: '18px 20px', border: '1px solid #C8E6C9' }}>
               <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#1B5E20', marginBottom: 12 }}>🚚 Informations de livraison</div>
               {[
-                { icon: '📍', text: 'Cotonou Centre',       detail: 'Livraison en 24–48h · Gratuite'  },
+                { icon: '📍', text: 'Cotonou Centre',       detail: 'Livraison en 24–48h · Gratuite'   },
                 { icon: '🏙️', text: 'Grand Cotonou',        detail: 'Livraison en 48–72h · 1 500 FCFA' },
                 { icon: '🗺️', text: 'Porto-Novo / Parakou', detail: 'Livraison en 3–5 jours · Sur devis' },
               ].map((item, i) => (
@@ -252,9 +253,9 @@ export default function ProductPage({ params }) {
         <div style={{ background: '#fff', borderRadius: 24, overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.06)', marginBottom: 60, border: '1px solid #E8E0D0' }}>
           <div style={{ display: 'flex', borderBottom: '2px solid #F0EBE0' }}>
             {[
-              { id: 'description', label: '📋 Description' },
+              { id: 'description', label: '📋 Description'              },
               { id: 'avis',        label: `⭐ Avis (${product.reviews})` },
-              { id: 'livraison',   label: '🚚 Livraison & Retour' },
+              { id: 'livraison',   label: '🚚 Livraison & Retour'        },
             ].map(t => (
               <button key={t.id} onClick={() => setActiveTab(t.id)} style={{ padding: '18px 32px', border: 'none', background: 'none', fontWeight: 700, fontSize: '0.92rem', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", color: activeTab === t.id ? '#1B5E20' : '#888', borderBottom: `3px solid ${activeTab === t.id ? '#1B5E20' : 'transparent'}`, marginBottom: -2 }}>
                 {t.label}
@@ -316,7 +317,12 @@ export default function ProductPage({ params }) {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
                 <div>
                   <h4 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, marginBottom: 16, color: '#1B1B1B', fontSize: '1rem' }}>🚚 Zones de livraison</h4>
-                  {[['Cotonou Centre','24–48h','Gratuite'],['Grand Cotonou','48–72h','1 500 FCFA'],['Porto-Novo','2–3 jours','2 500 FCFA'],['Parakou','3–5 jours','5 000 FCFA']].map(([zone, delai, prix]) => (
+                  {[
+                    ['Cotonou Centre', '24–48h',    'Gratuite'    ],
+                    ['Grand Cotonou',  '48–72h',    '1 500 FCFA'  ],
+                    ['Porto-Novo',     '2–3 jours', '2 500 FCFA'  ],
+                    ['Parakou',        '3–5 jours', '5 000 FCFA'  ],
+                  ].map(([zone, delai, prix]) => (
                     <div key={zone} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, padding: '10px 0', borderBottom: '1px solid #F0EBE0', fontSize: '0.85rem' }}>
                       <span style={{ fontWeight: 600 }}>{zone}</span>
                       <span style={{ color: '#666' }}>{delai}</span>
