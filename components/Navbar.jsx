@@ -90,7 +90,7 @@ export default function Navbar({ theme, onToggleDark }) {
             { href: '/catalogue?cat=montres',    label: '⌚ Montres'    },
             { href: '/catalogue',                label: '✨ Nouveautés' },
             { href: '/catalogue',                label: '🔥 Promotions' },
-            { href: '/connexion',                label: '🏪 Vendeurs'   },
+            { href: '/connexion',                label: '❤️ Favoris'   },
             { href: '/catalogue',                label: '🚚 Livraison'  },
           ].map(item => (
             <Link key={item.href + item.label} href={item.href} style={{ color: 'rgba(255,255,255,0.88)', textDecoration: 'none', padding: '12px 18px', fontSize: '0.86rem', fontWeight: 600, whiteSpace: 'nowrap', fontFamily: "'DM Sans', sans-serif", transition: 'all 0.2s', borderBottom: '3px solid transparent', marginBottom: -3 }}>

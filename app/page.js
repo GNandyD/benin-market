@@ -25,30 +25,64 @@ export default function HomePage() {
     <main style={{ background: theme.bg, minHeight: '100vh', transition: 'background 0.4s' }}>
       <Navbar theme={theme} onToggleDark={() => setDark(!dark)} />
       <HeroBanner theme={theme} />
+
+      {/* Bande de confiance */}
+      <div style={{ background: dark ? '#1A2A1A' : '#fff', borderBottom: `1px solid ${theme.border}`, borderTop: `1px solid ${theme.border}` }}>
+        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 32px', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0 }}>
+          {[
+            { icon: '🚚', title: 'Livraison rapide',     sub: 'Cotonou en 24–48h'       },
+            { icon: '🔒', title: 'Paiement sécurisé',    sub: 'MTN Money & Moov Money'  },
+            { icon: '↩️', title: 'Retour facile',        sub: '7 jours pour changer'    },
+            { icon: '💬', title: 'Support WhatsApp',     sub: 'Réponse en moins d\'1h'  },
+          ].map((item, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '20px 24px', borderRight: i < 3 ? `1px solid ${theme.border}` : 'none' }}>
+              <span style={{ fontSize: '1.8rem' }}>{item.icon}</span>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '0.88rem', color: theme.text, fontFamily: "'DM Sans', sans-serif" }}>{item.title}</div>
+                <div style={{ fontSize: '0.75rem', color: theme.muted, fontFamily: "'DM Sans', sans-serif" }}>{item.sub}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <CategoriesSection theme={theme} />
       <FlashSale theme={theme} />
       <ProductsSection theme={theme} />
 
-      {/* Bandeau vendeur */}
-      <div style={{ padding: '60px 32px', maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ background: 'linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #C62828 100%)', borderRadius: 28, padding: '56px 64px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', right: -60, top: -60, width: 300, height: 300, borderRadius: '50%', background: 'rgba(249,168,37,0.08)' }} />
-          <div style={{ position: 'relative', zIndex: 2 }}>
-            <div style={{ background: '#F9A825', color: '#1B5E20', padding: '5px 16px', borderRadius: 50, fontSize: '0.72rem', fontWeight: 800, display: 'inline-block', marginBottom: 16, fontFamily: "'DM Sans', sans-serif", letterSpacing: 1 }}>
-              🏪 DEVENEZ PARTENAIRE — GRATUIT
+      {/* Section promotions */}
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '20px 32px 60px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+          <div style={{ background: 'linear-gradient(135deg, #1B5E20, #2E7D32)', borderRadius: 24, padding: '40px', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', right: -20, bottom: -20, fontSize: '8rem', opacity: 0.15 }}>👗</div>
+            <div style={{ background: '#F9A825', color: '#1B5E20', padding: '4px 14px', borderRadius: 50, fontSize: '0.72rem', fontWeight: 800, display: 'inline-block', marginBottom: 14, fontFamily: "'DM Sans', sans-serif" }}>
+              NOUVELLE COLLECTION
             </div>
-            <h2 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: '2rem', color: '#fff', marginBottom: 10, lineHeight: 1.15 }}>
-              Vous vendez à Cotonou ?<br />
-              <span style={{ color: '#F9A825' }}>Vendez aussi en ligne.</span>
-            </h2>
-            <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.95rem', maxWidth: 480, fontFamily: "'DM Sans', sans-serif", lineHeight: 1.65 }}>
-              Inscription gratuite. Commission uniquement sur vos ventes.<br />
-              Rejoignez +200 vendeurs actifs sur BéninMarket.
+            <h3 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: '1.6rem', color: '#fff', marginBottom: 10, lineHeight: 1.2 }}>
+              Mode Africaine<br />Printemps 2026
+            </h3>
+            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.88rem', marginBottom: 20, fontFamily: "'DM Sans', sans-serif" }}>
+              Robes wax, boubous et tenues modernes
             </p>
+            <Link href="/catalogue?cat=vetements" style={{ background: '#fff', color: '#1B5E20', textDecoration: 'none', padding: '12px 24px', borderRadius: 12, fontWeight: 800, fontSize: '0.88rem', fontFamily: "'DM Sans', sans-serif", display: 'inline-block' }}>
+              Découvrir →
+            </Link>
           </div>
-          <Link href="/connexion" style={{ background: '#F9A825', color: '#1B5E20', textDecoration: 'none', padding: '18px 44px', borderRadius: 16, fontWeight: 900, fontSize: '1.05rem', whiteSpace: 'nowrap', fontFamily: "'DM Sans', sans-serif", boxShadow: '0 8px 28px rgba(249,168,37,0.45)', position: 'relative', zIndex: 2 }}>
-            Commencer gratuitement →
-          </Link>
+          <div style={{ background: 'linear-gradient(135deg, #7B1818, #C62828)', borderRadius: 24, padding: '40px', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', right: -20, bottom: -20, fontSize: '8rem', opacity: 0.15 }}>⌚</div>
+            <div style={{ background: '#F9A825', color: '#C62828', padding: '4px 14px', borderRadius: 50, fontSize: '0.72rem', fontWeight: 800, display: 'inline-block', marginBottom: 14, fontFamily: "'DM Sans', sans-serif" }}>
+              JUSQU'À -40%
+            </div>
+            <h3 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: '1.6rem', color: '#fff', marginBottom: 10, lineHeight: 1.2 }}>
+              Montres &<br />Bijoux de Luxe
+            </h3>
+            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.88rem', marginBottom: 20, fontFamily: "'DM Sans', sans-serif" }}>
+              Collection exclusive, livraison assurée
+            </p>
+            <Link href="/catalogue?cat=montres" style={{ background: '#fff', color: '#C62828', textDecoration: 'none', padding: '12px 24px', borderRadius: 12, fontWeight: 800, fontSize: '0.88rem', fontFamily: "'DM Sans', sans-serif", display: 'inline-block' }}>
+              Voir les offres →
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -61,22 +95,39 @@ export default function HomePage() {
                 <span style={{ color: '#4CAF50' }}>BÉNIN</span><span style={{ color: '#F9A825' }}>MARKET</span>
               </div>
               <p style={{ fontSize: '0.88rem', lineHeight: 1.75, maxWidth: 300, marginBottom: 20 }}>
-                La première marketplace e-commerce du Bénin. Achetez et vendez en toute confiance.
+                La première marketplace e-commerce du Bénin. Achetez en toute confiance avec livraison rapide à Cotonou.
               </p>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {[
                   { label: '📱 MTN Money', bg: '#FFD700', color: '#1B1B1B' },
-                  { label: '📱 Moov Money', bg: '#0066CC', color: '#fff' },
-                  { label: '💵 Espèces', bg: '#333', color: '#fff' },
+                  { label: '📱 Moov Money', bg: '#0066CC', color: '#fff'   },
+                  { label: '💵 Espèces',    bg: '#333',   color: '#fff'   },
                 ].map(p => (
                   <span key={p.label} style={{ background: p.bg, color: p.color, padding: '5px 12px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 700 }}>{p.label}</span>
                 ))}
               </div>
             </div>
             {[
-              { title: 'Acheter',  links: [['Meubles', '/catalogue?cat=meubles'], ['Vêtements', '/catalogue?cat=vetements'], ['Chaussures', '/catalogue?cat=chaussures'], ['Montres', '/catalogue?cat=montres'], ['Promotions', '/catalogue']] },
-              { title: 'Vendre',   links: [['Devenir vendeur', '/connexion'], ['Mon compte', '/connexion'], ['Guide vendeur', '/connexion'], ['Nos commissions', '/connexion']] },
-              { title: 'Aide',     links: [['Livraison', '/catalogue'], ['Politique retour', '/catalogue'], ['FAQ', '/catalogue'], ['Nous contacter', '/connexion'], ['Suivi commande', '/connexion']] },
+              { title: 'Acheter', links: [
+                ['Meubles',    '/catalogue?cat=meubles'   ],
+                ['Vêtements',  '/catalogue?cat=vetements' ],
+                ['Chaussures', '/catalogue?cat=chaussures'],
+                ['Montres',    '/catalogue?cat=montres'   ],
+                ['Promotions', '/catalogue'               ],
+              ]},
+              { title: 'Mon compte', links: [
+                ['Se connecter',     '/connexion'],
+                ['Mes commandes',    '/connexion'],
+                ['Mes favoris',      '/connexion'],
+                ['Mes adresses',     '/connexion'],
+              ]},
+              { title: 'Aide', links: [
+                ['Livraison',         '/catalogue'],
+                ['Politique retour',  '/catalogue'],
+                ['FAQ',               '/catalogue'],
+                ['Nous contacter',    '/connexion'],
+                ['Suivi commande',    '/connexion'],
+              ]},
             ].map(col => (
               <div key={col.title}>
                 <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 800, marginBottom: 18, fontFamily: "'Sora', sans-serif", borderBottom: '2px solid #F9A825', paddingBottom: 8, display: 'inline-block' }}>{col.title}</h4>
