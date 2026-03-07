@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { useCart } from '../context/CartContext';
 import Navbar from '../components/Navbar';
 import HeroBanner from '../components/HeroBanner';
 import CategoriesSection from '../components/CategoriesSection';
@@ -8,7 +9,7 @@ import ProductsSection from '../components/ProductsSection';
 
 export default function HomePage() {
   const [dark, setDark] = useState(false);
-
+  const { setIsOpen } = useCart();
   const theme = {
     bg:       dark ? '#0F1A0F' : '#F5F0E8',
     card:     dark ? '#1A2A1A' : '#FFFFFF',

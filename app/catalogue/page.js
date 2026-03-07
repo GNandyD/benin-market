@@ -94,6 +94,7 @@ function ProductCard({ p }) {
 }
 
 export default function CataloguePage() {
+   const { totalItems, setIsOpen } = useCart();
   const [products, setProducts]     = useState([]);
   const [loading, setLoading]       = useState(true);
   const [search, setSearch]         = useState('');
@@ -154,10 +155,9 @@ export default function CataloguePage() {
               <button onClick={() => setSearch('')} style={{ padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer', color: '#999', fontSize: '1rem' }}>✕</button>
             )}
           </div>
-          <Link href="/panier" style={{ background: '#C62828', color: '#fff', textDecoration: 'none', padding: '8px 20px', borderRadius: 10, fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>
-            🛒 Panier
-          </Link>
-        </div>
+          <button onClick={() => setIsOpen(true)} style={{ background: '#C62828', color: '#fff', border: 'none', padding: '8px 20px', borderRadius: 10, fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif' }}>
+  🛒 Panier {totalItems > 0 && `(${totalItems})`}
+</button>
       </header>
 
       {/* Category tabs */}
