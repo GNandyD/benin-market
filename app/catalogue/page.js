@@ -7,26 +7,26 @@ import { supabase } from '../../lib/supabase';
 function fmt(p) { return p?.toLocaleString('fr-FR') + ' FCFA'; }
 
 const categories = [
-  { id: 'all',        label: 'Tout',        emoji: '🛍️' },
-  { id: 'meubles',    label: 'Meubles',     emoji: '🛋️' },
-  { id: 'vetements',  label: 'Vêtements',   emoji: '👗' },
-  { id: 'chaussures', label: 'Chaussures',  emoji: '👟' },
-  { id: 'montres',    label: 'Montres',     emoji: '⌚' },
-  { id: 'deco',       label: 'Décoration',  emoji: '🪴' },
+  { id: 'all',        label: 'Tout',       emoji: '🛍️' },
+  { id: 'meubles',    label: 'Meubles',    emoji: '🛋️' },
+  { id: 'vetements',  label: 'Vêtements',  emoji: '👗' },
+  { id: 'chaussures', label: 'Chaussures', emoji: '👟' },
+  { id: 'montres',    label: 'Montres',    emoji: '⌚' },
+  { id: 'deco',       label: 'Décoration', emoji: '🪴' },
 ];
 
 const sortOptions = [
-  { id: 'popular',   label: 'Plus populaires' },
-  { id: 'price_asc', label: 'Prix croissant'  },
-  { id: 'price_desc',label: 'Prix décroissant'},
-  { id: 'rating',    label: 'Mieux notés'     },
-  { id: 'newest',    label: 'Nouveautés'      },
+  { id: 'popular',    label: 'Plus populaires'  },
+  { id: 'price_asc',  label: 'Prix croissant'   },
+  { id: 'price_desc', label: 'Prix décroissant' },
+  { id: 'rating',     label: 'Mieux notés'      },
+  { id: 'newest',     label: 'Nouveautés'       },
 ];
 
 function SkeletonCard() {
   return (
     <div style={{ background: '#fff', borderRadius: 22, overflow: 'hidden', border: '1px solid #E8E0D0' }}>
-      <div style={{ height: 220, background: 'linear-gradient(90deg, #F0EBE0 25%, #FAF6F0 50%, #F0EBE0 75%)', backgroundSize: '200% 100%', animation: 'shimmer 1.5s infinite' }} />
+      <div style={{ height: 220, background: 'linear-gradient(90deg, #F0EBE0 25%, #FAF6F0 50%, #F0EBE0 75%)', backgroundSize: '200% 100%' }} />
       <div style={{ padding: '16px 18px' }}>
         <div style={{ height: 12, background: '#F0EBE0', borderRadius: 6, marginBottom: 10, width: '60%' }} />
         <div style={{ height: 16, background: '#F0EBE0', borderRadius: 6, marginBottom: 8 }} />
@@ -43,10 +43,7 @@ function ProductCard({ p }) {
 
   function handleAdd(e) {
     e.preventDefault();
-    addItem({
-      id: p.id, name: p.name, price: p.price,
-      img: p.img, color: 'Standard', size: 'Standard', qty: 1,
-    });
+    addItem({ id: p.id, name: p.name, price: p.price, img: p.img, color: 'Standard', size: 'Standard', qty: 1 });
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   }
@@ -54,7 +51,7 @@ function ProductCard({ p }) {
   return (
     <Link href={`/produit/${p.id}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', background: '#fff', borderRadius: 22, overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', border: '1px solid #E8E0D0', transition: 'all 0.3s' }}>
       <div style={{ height: 220, overflow: 'hidden', position: 'relative', flexShrink: 0 }}>
-        <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.4s' }} />
+        <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         {p.badge && (
           <div style={{ position: 'absolute', top: 12, left: 12, background: ['Nouveau', 'Meilleure vente', 'Luxe'].includes(p.badge) ? '#1B5E20' : '#C62828', color: '#fff', padding: '4px 12px', borderRadius: 50, fontSize: '0.7rem', fontWeight: 800, fontFamily: "'DM Sans', sans-serif" }}>
             {p.badge}
@@ -94,7 +91,7 @@ function ProductCard({ p }) {
 }
 
 export default function CataloguePage() {
-   const { totalItems, setIsOpen } = useCart();
+  const { totalItems, setIsOpen } = useCart();
   const [products, setProducts]     = useState([]);
   const [loading, setLoading]       = useState(true);
   const [search, setSearch]         = useState('');
@@ -104,7 +101,6 @@ export default function CataloguePage() {
   const [minRating, setMinRating]   = useState(0);
   const [showFilters, setShowFilters] = useState(true);
 
-  // Charger tous les produits
   useEffect(() => {
     async function load() {
       setLoading(true);
@@ -115,7 +111,6 @@ export default function CataloguePage() {
     load();
   }, []);
 
-  // Filtrer + trier
   const filtered = useMemo(() => {
     let result = [...products];
     if (category !== 'all') result = result.filter(p => p.category === category);
@@ -141,7 +136,6 @@ export default function CataloguePage() {
           <Link href="/" style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: '1.4rem', textDecoration: 'none', flexShrink: 0 }}>
             <span style={{ color: '#1B5E20' }}>BÉNIN</span><span style={{ color: '#C62828' }}>MARKET</span>
           </Link>
-          {/* Search */}
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', border: '2px solid #E0D8CC', borderRadius: 12, overflow: 'hidden', background: '#FAF8F5' }}>
             <span style={{ padding: '0 10px 0 14px' }}>🔍</span>
             <input
@@ -155,9 +149,10 @@ export default function CataloguePage() {
               <button onClick={() => setSearch('')} style={{ padding: '0 14px', background: 'none', border: 'none', cursor: 'pointer', color: '#999', fontSize: '1rem' }}>✕</button>
             )}
           </div>
-          <button onClick={() => setIsOpen(true)} style={{ background: '#C62828', color: '#fff', border: 'none', padding: '8px 20px', borderRadius: 10, fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif' }}>
-  🛒 Panier {totalItems > 0 && `(${totalItems})`}
-</button>
+          <button onClick={() => setIsOpen(true)} style={{ background: '#C62828', color: '#fff', border: 'none', padding: '8px 20px', borderRadius: 10, fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: "'DM Sans', sans-serif", flexShrink: 0 }}>
+            🛒 Panier {totalItems > 0 && `(${totalItems})`}
+          </button>
+        </div>
       </header>
 
       {/* Category tabs */}
@@ -173,7 +168,7 @@ export default function CataloguePage() {
 
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '28px 32px', display: 'grid', gridTemplateColumns: showFilters ? '260px 1fr' : '1fr', gap: 28, alignItems: 'start' }}>
 
-        {/* SIDEBAR FILTRES */}
+        {/* SIDEBAR */}
         {showFilters && (
           <div style={{ background: '#fff', borderRadius: 22, padding: '24px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', border: '1px solid #E8E0D0', position: 'sticky', top: 90 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
@@ -183,23 +178,17 @@ export default function CataloguePage() {
               </button>
             </div>
 
-            {/* Prix max */}
             <div style={{ marginBottom: 24, paddingBottom: 24, borderBottom: '1px solid #F0EBE0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
                 <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1B1B1B' }}>Prix maximum</span>
                 <span style={{ fontWeight: 800, fontSize: '0.85rem', color: '#1B5E20', fontFamily: "'Sora', sans-serif" }}>{fmt(priceMax)}</span>
               </div>
-              <input
-                type="range" min="5000" max="500000" step="5000"
-                value={priceMax} onChange={e => setPriceMax(Number(e.target.value))}
-                style={{ width: '100%', accentColor: '#1B5E20', cursor: 'pointer' }}
-              />
+              <input type="range" min="5000" max="500000" step="5000" value={priceMax} onChange={e => setPriceMax(Number(e.target.value))} style={{ width: '100%', accentColor: '#1B5E20', cursor: 'pointer' }} />
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#999', marginTop: 4 }}>
                 <span>5 000</span><span>500 000 FCFA</span>
               </div>
             </div>
 
-            {/* Note minimum */}
             <div style={{ marginBottom: 24, paddingBottom: 24, borderBottom: '1px solid #F0EBE0' }}>
               <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1B1B1B', marginBottom: 12 }}>Note minimum</div>
               <div style={{ display: 'flex', gap: 8 }}>
@@ -211,7 +200,6 @@ export default function CataloguePage() {
               </div>
             </div>
 
-            {/* Catégories */}
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#1B1B1B', marginBottom: 12 }}>Catégorie</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -227,9 +215,8 @@ export default function CataloguePage() {
           </div>
         )}
 
-        {/* GRILLE PRODUITS */}
+        {/* GRILLE */}
         <div>
-          {/* Toolbar */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <button onClick={() => setShowFilters(!showFilters)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 10, border: '1.5px solid #E0D8CC', background: '#fff', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem', fontFamily: "'DM Sans', sans-serif" }}>
@@ -239,13 +226,11 @@ export default function CataloguePage() {
                 {loading ? '...' : `${filtered.length} produit${filtered.length > 1 ? 's' : ''} trouvé${filtered.length > 1 ? 's' : ''}`}
               </span>
             </div>
-            {/* Sort */}
             <select value={sort} onChange={e => setSort(e.target.value)} style={{ border: '1.5px solid #E0D8CC', borderRadius: 10, padding: '8px 14px', fontSize: '0.85rem', outline: 'none', fontFamily: "'DM Sans', sans-serif", background: '#fff', cursor: 'pointer', fontWeight: 600 }}>
               {sortOptions.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
             </select>
           </div>
 
-          {/* Active filters */}
           {(category !== 'all' || search || priceMax < 500000 || minRating > 0) && (
             <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
               {category !== 'all' && (
@@ -268,7 +253,6 @@ export default function CataloguePage() {
             </div>
           )}
 
-          {/* Grid */}
           {loading ? (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
               {[1,2,3,4,5,6].map(i => <SkeletonCard key={i} />)}

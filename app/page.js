@@ -6,22 +6,24 @@ import HeroBanner from '../components/HeroBanner';
 import CategoriesSection from '../components/CategoriesSection';
 import FlashSale from '../components/FlashSale';
 import ProductsSection from '../components/ProductsSection';
+import Link from 'next/link';
 
 export default function HomePage() {
   const [dark, setDark] = useState(false);
   const { setIsOpen } = useCart();
+
   const theme = {
-    bg:       dark ? '#0F1A0F' : '#F5F0E8',
-    card:     dark ? '#1A2A1A' : '#FFFFFF',
-    text:     dark ? '#F0F0F0' : '#1B1B1B',
-    muted:    dark ? '#AAB8AA' : '#666666',
-    border:   dark ? '#2A3A2A' : '#E8E0D0',
+    bg:     dark ? '#0F1A0F' : '#F5F0E8',
+    card:   dark ? '#1A2A1A' : '#FFFFFF',
+    text:   dark ? '#F0F0F0' : '#1B1B1B',
+    muted:  dark ? '#AAB8AA' : '#666666',
+    border: dark ? '#2A3A2A' : '#E8E0D0',
     dark,
   };
 
   return (
     <main style={{ background: theme.bg, minHeight: '100vh', transition: 'background 0.4s' }}>
-      <Navbar cartCount={3} theme={theme} onToggleDark={() => setDark(!dark)} />
+      <Navbar theme={theme} onToggleDark={() => setDark(!dark)} />
       <HeroBanner theme={theme} />
       <CategoriesSection theme={theme} />
       <FlashSale theme={theme} />
@@ -29,15 +31,8 @@ export default function HomePage() {
 
       {/* Bandeau vendeur */}
       <div style={{ padding: '60px 32px', maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{
-          background: 'linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #C62828 100%)',
-          borderRadius: 28, padding: '56px 64px',
-          display: 'flex', alignItems: 'center',
-          justifyContent: 'space-between', gap: 32, flexWrap: 'wrap',
-          position: 'relative', overflow: 'hidden',
-        }}>
+        <div style={{ background: 'linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #C62828 100%)', borderRadius: 28, padding: '56px 64px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 32, flexWrap: 'wrap', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', right: -60, top: -60, width: 300, height: 300, borderRadius: '50%', background: 'rgba(249,168,37,0.08)' }} />
-          <div style={{ position: 'absolute', left: '40%', bottom: -40, width: 200, height: 200, borderRadius: '50%', background: 'rgba(255,255,255,0.04)' }} />
           <div style={{ position: 'relative', zIndex: 2 }}>
             <div style={{ background: '#F9A825', color: '#1B5E20', padding: '5px 16px', borderRadius: 50, fontSize: '0.72rem', fontWeight: 800, display: 'inline-block', marginBottom: 16, fontFamily: "'DM Sans', sans-serif", letterSpacing: 1 }}>
               🏪 DEVENEZ PARTENAIRE — GRATUIT
@@ -51,16 +46,9 @@ export default function HomePage() {
               Rejoignez +200 vendeurs actifs sur BéninMarket.
             </p>
           </div>
-          <a href="/vendeur/inscription" style={{
-            background: '#F9A825', color: '#1B5E20',
-            textDecoration: 'none', padding: '18px 44px',
-            borderRadius: 16, fontWeight: 900, fontSize: '1.05rem',
-            whiteSpace: 'nowrap', fontFamily: "'DM Sans', sans-serif",
-            boxShadow: '0 8px 28px rgba(249,168,37,0.45)',
-            position: 'relative', zIndex: 2, letterSpacing: 0.3,
-          }}>
+          <Link href="/connexion" style={{ background: '#F9A825', color: '#1B5E20', textDecoration: 'none', padding: '18px 44px', borderRadius: 16, fontWeight: 900, fontSize: '1.05rem', whiteSpace: 'nowrap', fontFamily: "'DM Sans', sans-serif", boxShadow: '0 8px 28px rgba(249,168,37,0.45)', position: 'relative', zIndex: 2 }}>
             Commencer gratuitement →
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -73,7 +61,7 @@ export default function HomePage() {
                 <span style={{ color: '#4CAF50' }}>BÉNIN</span><span style={{ color: '#F9A825' }}>MARKET</span>
               </div>
               <p style={{ fontSize: '0.88rem', lineHeight: 1.75, maxWidth: 300, marginBottom: 20 }}>
-                La première marketplace e-commerce du Bénin. Achetez et vendez meubles, vêtements, chaussures et montres en toute confiance.
+                La première marketplace e-commerce du Bénin. Achetez et vendez en toute confiance.
               </p>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {[
@@ -86,15 +74,15 @@ export default function HomePage() {
               </div>
             </div>
             {[
-              { title: 'Acheter', links: ['Meubles', 'Vêtements', 'Chaussures', 'Montres', 'Promotions', 'Nouveautés'] },
-              { title: 'Vendre', links: ['Devenir vendeur', 'Mon dashboard', 'Guide vendeur', 'Nos commissions', 'Support vendeur'] },
-              { title: 'Aide', links: ['Livraison & délais', 'Politique retour', 'FAQ', 'Nous contacter', 'Suivi commande'] },
+              { title: 'Acheter',  links: [['Meubles', '/catalogue?cat=meubles'], ['Vêtements', '/catalogue?cat=vetements'], ['Chaussures', '/catalogue?cat=chaussures'], ['Montres', '/catalogue?cat=montres'], ['Promotions', '/catalogue']] },
+              { title: 'Vendre',   links: [['Devenir vendeur', '/connexion'], ['Mon compte', '/connexion'], ['Guide vendeur', '/connexion'], ['Nos commissions', '/connexion']] },
+              { title: 'Aide',     links: [['Livraison', '/catalogue'], ['Politique retour', '/catalogue'], ['FAQ', '/catalogue'], ['Nous contacter', '/connexion'], ['Suivi commande', '/connexion']] },
             ].map(col => (
               <div key={col.title}>
                 <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 800, marginBottom: 18, fontFamily: "'Sora', sans-serif", borderBottom: '2px solid #F9A825', paddingBottom: 8, display: 'inline-block' }}>{col.title}</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {col.links.map(l => (
-                    <span key={l} style={{ fontSize: '0.85rem', cursor: 'pointer', transition: 'color 0.2s' }}>{l}</span>
+                  {col.links.map(([label, href]) => (
+                    <Link key={label} href={href} style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{label}</Link>
                   ))}
                 </div>
               </div>
